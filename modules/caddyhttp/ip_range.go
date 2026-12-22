@@ -86,6 +86,11 @@ func (s *StaticIPRange) GetIPRanges(_ *http.Request) []netip.Prefix {
 	return s.ranges
 }
 
+// AllowsRequest reports whether r originates from one of the configured static IP ranges.
+func (s *StaticIPRange) AllowsRequest(r *http.Request) bool {
+	return IsTrustedClient(r, s.ranges)
+}
+
 // UnmarshalCaddyfile implements caddyfile.Unmarshaler.
 func (m *StaticIPRange) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 	if !d.Next() {
